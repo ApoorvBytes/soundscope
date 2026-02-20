@@ -6,7 +6,8 @@ const cors = require("cors");
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static("public"));
+const path = require("path");
+app.use(express.static(path.join(__dirname, "public")));
 
 const clientId = process.env.CLIENT_ID;
 const clientSecret = process.env.CLIENT_SECRET;
@@ -35,9 +36,7 @@ async function getToken() {
     );
     return response.data.access_token;
 }
-app.get("/", (req, res) => {
-    res.sendFile(__dirname + "/public/index.html");
-});
+
 // 🔍 Search Track
 app.get("/search", async (req, res) => {
     try {
