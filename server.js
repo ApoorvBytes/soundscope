@@ -35,7 +35,9 @@ async function getToken() {
     );
     return response.data.access_token;
 }
-
+app.get("/", (req, res) => {
+    res.sendFile(__dirname + "/public/index.html");
+});
 // 🔍 Search Track
 app.get("/search", async (req, res) => {
     try {
